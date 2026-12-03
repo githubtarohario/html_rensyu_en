@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Practice Site</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-main">
+    <h1>HTML Practice Site</h1>
+    <p class="subtitle">Pick a problem, write some HTML, and click "Run" to see the result</p>
+  </div>
+
+  <div class="header-login">
+    <div id="current-user" class="current-user hidden">
+      <span class="current-user-label">Logged in:</span>
+      <span id="current-user-name" class="current-user-name"></span>
+      <span class="current-score-label">Score:</span>
+      <span id="current-score" class="current-score">0</span>
+      <button id="logout-btn" class="btn">Log out</button>
+    </div>
+  </div>
+
+</header>
+
+<div id="login-screen" class="login-screen">
+  <form id="login-form" class="login-form-card">
+    <h2 class="login-form-title">Log in</h2>
+    <input type="text" id="nickname-input" class="nickname-input" placeholder="Enter your ID" autocomplete="username">
+    <input type="password" id="password-input" class="nickname-input" placeholder="Password" autocomplete="current-password">
+    <button type="submit" class="btn btn-primary">Log in</button>
+    <p id="login-error" class="login-error hidden"></p>
+  </form>
+</div>
+
+<div class="app-layout hidden" id="app-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <!-- The problem list is generated automatically by script.js -->
+  </aside>
+
+  <main class="main-area">
+
+    <section class="problem-panel">
+      <h2 id="problem-title">Please select a problem</h2>
+      <div id="problem-description" class="problem-description">
+        Click a problem from the list on the left to start practicing.
+      </div>
+      <div class="answer-section">
+        <button id="answer-toggle-btn" class="btn">💡 Show answer</button>
+        <pre id="answer-code" class="answer-code hidden"><code id="answer-code-content"></code></pre>
+      </div>
+    </section>
+
+    <section class="work-panel">
+      <div class="work-column">
+        <div class="work-column-header">
+          <span>Enter HTML</span>
+          <div class="button-group">
+            <button id="run-btn" class="btn btn-primary">▶ Run</button>
+            <button id="save-btn" class="btn">💾 Save</button>
+            <button id="reset-btn" class="btn">Reset</button>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <pre id="code-highlight" class="code-highlight" aria-hidden="true"><code id="code-highlight-code"></code></pre>
+          <textarea id="code-input" class="code-editor" spellcheck="false" placeholder="Write your HTML tags here"></textarea>
+        </div>
+      </div>
+
+      <div class="work-column">
+        <div class="work-column-header">
+          <span>Result (browser view)</span>
+        </div>
+        <iframe id="preview" title="Result"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="leaderboard-panel">
+    <h2 class="leaderboard-title">Leaderboard</h2>
+    <ul id="leaderboard-list" class="leaderboard-list">
+      <!-- The leaderboard is generated automatically by script.js -->
+    </ul>
+  </aside>
+</div>
+
+<script src="problems.js"></script>
+<script src="highlight.js"></script>
+<script src="checker.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
